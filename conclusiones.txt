@@ -1,0 +1,70 @@
+HALLAZGOS
+1. Validación básica de autenticación
+El API permite:
+Registro (signup)
+Autenticación (login)
+No hay flujos complejos (ej: verificación por email, OTP)
+
+El sistema maneja autenticación simple basada en usuario/password
+
+2. Manejo de usuario duplicado
+Cuando se intenta crear un usuario existente:
+La API responde con error (ej: "This user already exist.")
+
+Existe validación de unicidad de usuario, pero:
+No devuelve códigos HTTP diferenciados (muchas veces sigue siendo 200)
+El error viene en el body
+
+3. Uso incorrecto de códigos HTTP
+En los escenarios:
+Error de login 
+Usuario ya existe 
+
+Respuesta:
+status: 200
+
+La API no usa correctamente los códigos HTTP
+Debería usar:
+
+Caso	Código esperado
+Usuario existente	409
+Login incorrecto	401
+
+4. Respuestas poco estructuradas
+Algunas respuestas:
+No tienen estructura JSON consistente
+O retornan valores simples / mensajes planos
+
+Falta estandarización en contratos API
+
+5. Seguridad básica (limitada)
+Login correcto devuelve un token
+Pero:
+No se valida expiración
+No hay refresh token
+No hay headers de seguridad visibles
+
+Seguridad implementada de forma básica
+
+6. Facilidad de automatización
+API simple
+
+Muy fácil de automatizar con herramientas como Karate
+
+CONCLUSIONES
+1. API funcional pero no robusta
+
+El sistema cumple su objetivo:
+
+Permite login. No es una api para un entorno crítico (ej: banca)
+
+2. Falta de buenas prácticas REST
+
+3. Oportunidad de mejora clara
+
+Se recomienda:
+
+Implementar códigos HTTP correctos
+Estandarizar respuestas JSON
+Mejorar manejo de errores
+Añadir capas de seguridad
