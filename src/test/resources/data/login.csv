@@ -1,0 +1,3 @@
+Escenario,username,password,errorMessage
+Usuario incorrecto en login,amor12,YW1vcjI=,User does not exist.
+Password incorrecto en login,amor1,YW1vcjI=,Wrong password.
